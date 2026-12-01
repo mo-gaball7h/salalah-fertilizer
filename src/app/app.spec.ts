@@ -18,6 +18,6 @@ describe('App', () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('منصة صلاله الخضراء');
+    expect(compiled.querySelector('h1')?.textContent).toContain('كل موسم يبدأ');
   });
 });

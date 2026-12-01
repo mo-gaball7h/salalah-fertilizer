@@ -1,5 +1,6 @@
+@use './app/app';
+
 @import 'primeicons/primeicons.css';
-@import 'primeflex/primeflex.css';
 
 :root {
   color-scheme: light;
@@ -19,9 +20,21 @@ body {
   min-width: 320px;
   min-height: 100%;
   margin: 0;
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {
   background: #f5f7f1;
   color: #193d2b;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid #e87535;
+  outline-offset: 3px;
 }
