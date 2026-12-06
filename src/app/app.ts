@@ -1,26 +1,12 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { ButtonModule } from 'primeng/button';
+import { SiteFooter } from './layout/site-footer';
+import { SiteHeader } from './layout/site-header';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, ButtonModule],
+  imports: [RouterOutlet, SiteHeader, SiteFooter],
   templateUrl: './app.html',
+  styleUrl: './app.scss',
 })
-export class App {
-  protected readonly menuOpen = signal(false);
-  protected readonly currentYear = new Date().getFullYear();
-
-  protected toggleMenu(): void {
-    this.menuOpen.update((isOpen) => !isOpen);
-  }
-
-  protected closeMenu(): void {
-    this.menuOpen.set(false);
-  }
-
-  protected scrollToSection(sectionId: string): void {
-    this.closeMenu();
-    document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
-  }
-}
+export class App {}

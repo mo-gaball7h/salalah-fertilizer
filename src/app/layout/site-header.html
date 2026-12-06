@@ -1,0 +1,28 @@
+<header class="site-header" id="top" dir="rtl">
+  <div class="brand">
+    <img class="brand__logo" src="images/salalah-logo-transparent.png" alt="Salalah Fertilizer | صلاله الخضراء" />
+  </div>
+
+  <button
+    class="menu-toggle"
+    type="button"
+    [attr.aria-label]="menuOpen() ? 'إغلاق القائمة' : 'فتح قائمة الموقع'"
+    [attr.aria-expanded]="menuOpen()"
+    aria-controls="main-navigation"
+    (click)="toggleMenu()"
+  >
+    <i class="pi" [class.pi-bars]="!menuOpen()" [class.pi-times]="menuOpen()"></i>
+  </button>
+
+  <nav id="main-navigation" class="site-nav" [class.site-nav--open]="menuOpen()" aria-label="القائمة الرئيسية">
+    <a routerLink="/" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">الرئيسية</a>
+    <a routerLink="/products" routerLinkActive="is-active" (click)="closeMenu()">منتجاتنا</a>
+    <a routerLink="/about" routerLinkActive="is-active" (click)="closeMenu()">عن الشركة</a>
+    <a routerLink="/contact" routerLinkActive="is-active" (click)="closeMenu()">تواصل معنا</a>
+  </nav>
+
+  <a class="header-cta" routerLink="/contact">
+    <span>خلّينا نتواصل</span>
+    <i class="pi pi-arrow-up-left" aria-hidden="true"></i>
+  </a>
+</header>

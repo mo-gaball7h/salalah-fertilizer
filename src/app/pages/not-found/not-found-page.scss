@@ -1,0 +1,7 @@
+:host { display:block; }
+.not-found { display:grid; min-height:55vh; align-content:center; justify-items:center; padding:3rem 1.25rem; text-align:center; }
+.not-found__code { color:#9cbd88; font-size:clamp(4rem,14vw,8rem); font-weight:800; letter-spacing:-.08em; line-height:1; }
+.not-found h1 { margin:1rem 0 .45rem; color:#102b20; font-size:clamp(1.8rem,5vw,2.7rem); }
+.not-found p { max-width:34rem; margin:0; color:#64736a; line-height:1.8; }
+.not-found a { display:inline-flex; align-items:center; gap:.6rem; margin-top:1.25rem; padding:.8rem 1.05rem; border-radius:999px; background:#173a2a; color:white; font-size:.85rem; font-weight:700; text-decoration:none; }
+.not-found a i { color:#b7d39a; }

@@ -1,0 +1,9 @@
+:host { display:block; }
+.privacy-page { --green-950:#102b20; --green-700:#2e6b47; --green-600:#438456; --orange:#e87535; color:#1d3026; }
+.privacy-content { max-width:900px; margin:auto; padding:4rem 1.5rem 6rem; }
+.privacy-updated { margin:0 0 2rem; color:#879488; font-size:.79rem; }
+.privacy-content article { padding:1.35rem 0; border-bottom:1px solid #e7ece4; }
+.privacy-content h2 { margin:0 0 .55rem; color:var(--green-950); font-size:1.2rem; }
+.privacy-content p { margin:0; color:#5f6f64; line-height:2; }
+.privacy-content a { color:var(--green-700); font-weight:700; }
+@media(max-width:720px) { .privacy-content { padding:3rem 1.25rem 4rem; } }
