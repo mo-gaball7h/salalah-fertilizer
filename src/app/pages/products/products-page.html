@@ -1,75 +1,16 @@
-<main class="products-page" dir="rtl">
-  <section class="page-hero" aria-labelledby="products-heading">
-    <p class="eyebrow"><span></span> منتجات صلاله الخضراء</p>
-    <h1 id="products-heading">منتجاتنا<br /><em>من الجذور إلى الثمار.</em></h1>
-    <p>استكشف فئات منتجاتنا، واختر الفئة التي تود معرفة المزيد عنها.</p>
-    <div class="breadcrumb"><a routerLink="/">الرئيسية</a><i class="pi pi-angle-left" aria-hidden="true"></i><span>منتجاتنا</span></div>
+<main class="catalog-page" dir="rtl">
+  <section class="catalog-hero" aria-labelledby="catalog-heading">
+    <p class="eyebrow"><span></span> صلاله الخضراء للأسمدة</p>
+    <h1 id="catalog-heading">كتالوج الشركة<br /><em>قيد التجهيز.</em></h1>
+    <p>سيتم عرض المنتجات المعتمدة هنا بعد إضافتها من لوحة إدارة صلاله الخضراء.</p>
+    <div class="breadcrumb"><a routerLink="/">الرئيسية</a><i class="pi pi-angle-left" aria-hidden="true"></i><span>الكتالوج</span></div>
   </section>
 
-  <section class="catalog-preview" aria-labelledby="catalog-preview-title">
-    <div class="catalog-preview__heading">
-      <p class="eyebrow eyebrow--light"><span></span> صور مؤقتة</p>
-      <h2 id="catalog-preview-title">شكل مبدئي لكتالوج المنتجات</h2>
-      <p>الرسومات التالية للتصميم فقط، وسنستبدلها بصور المنتجات الفعلية عند استلامها.</p>
-    </div>
-    <div class="catalog-preview__grid">
-      <article class="catalog-preview-card">
-        <img src="images/catalog-organic-placeholder.svg" alt="رسم توضيحي مؤقت لعبوة سماد عضوي" />
-        <div><span>صورة مؤقتة</span><h3>الأسمدة العضوية</h3></div>
-      </article>
-      <article class="catalog-preview-card">
-        <img src="images/catalog-liquid-placeholder.svg" alt="رسم توضيحي مؤقت لعبوة سماد سائل" />
-        <div><span>صورة مؤقتة</span><h3>الأسمدة السائلة</h3></div>
-      </article>
-    </div>
-  </section>
-
-  <section class="catalog-content" aria-labelledby="catalog-heading">
-    <div class="catalog-heading">
-      <div>
-        <p class="eyebrow eyebrow--light"><span></span> الكتالوج</p>
-        <h2 id="catalog-heading">فئات المنتجات</h2>
-      </div>
-      <p>بيانات المنتجات التفصيلية تظهر بعد اعتمادها من المصنع.</p>
-    </div>
-
-    <div class="filter-list" aria-label="تصفية المنتجات">
-      <button type="button" [class.is-active]="selectedFilter() === 'all'" (click)="chooseFilter('all')">كل الفئات</button>
-      @for (category of categories; track category.slug) {
-        <button type="button" [class.is-active]="selectedFilter() === category.slug" (click)="chooseFilter(category.slug)">{{ category.title }}</button>
-      }
-    </div>
-
-    @if (visibleProducts().length > 0) {
-      <div class="product-list">
-        @for (product of visibleProducts(); track product.id) {
-          <article class="product-item">
-            @if (product.imageUrl) {
-              <img [src]="product.imageUrl" [alt]="product.name" />
-            } @else {
-              <span class="product-item__placeholder"><i class="pi pi-leaf" aria-hidden="true"></i></span>
-            }
-            <div>
-              <span class="product-item__category">{{ categoryTitle(product.categorySlug) }}</span>
-              <h3>{{ product.name }}</h3>
-              <p>{{ product.summary }}</p>
-            </div>
-            <a [routerLink]="['/products', product.id]">تفاصيل المنتج <i class="pi pi-arrow-left" aria-hidden="true"></i></a>
-          </article>
-        }
-      </div>
-    } @else {
-      <div class="catalog-empty">
-        <span class="catalog-empty__icon"><i class="pi pi-box" aria-hidden="true"></i></span>
-        <h3>الكتالوج التفصيلي قيد التجهيز</h3>
-        <p>نعرض هنا أسماء المنتجات وبياناتها المعتمدة. تواصل معنا الآن للاستفسار عن منتج أو فئة بعينها.</p>
-        <a class="empty-contact" routerLink="/contact">تواصل معنا <i class="pi pi-arrow-left" aria-hidden="true"></i></a>
-      </div>
-    }
-  </section>
-
-  <section class="catalog-cta" aria-label="المساعدة في اختيار المنتج">
-    <div><p class="eyebrow"><span></span> محتاج مساعدة؟</p><h2>اسألنا عن المنتج المناسب لاحتياجك.</h2></div>
-    <a routerLink="/contact">تواصل مع صلاله الخضراء <i class="pi pi-arrow-left" aria-hidden="true"></i></a>
+  <section class="catalog-empty" aria-labelledby="catalog-empty-title">
+    <div class="catalog-empty__art" aria-hidden="true"><span><i class="pi pi-box"></i></span><i class="pi pi-leaf catalog-empty__leaf"></i></div>
+    <p class="eyebrow eyebrow--light"><span></span> تحديث قريبًا</p>
+    <h2 id="catalog-empty-title">نجهّز مساحة جديدة لكتالوجنا.</h2>
+    <p>تابعنا هنا؛ هتظهر صور المنتجات وبياناتها بعد إضافتها واعتمادها من إدارة المصنع.</p>
+    <a routerLink="/contact">تعرّف على الشركة <i class="pi pi-arrow-left" aria-hidden="true"></i></a>
   </section>
 </main>
