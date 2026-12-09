@@ -1,16 +1,88 @@
-<main class="catalog-page" dir="rtl">
-  <section class="catalog-hero" aria-labelledby="catalog-heading">
-    <p class="eyebrow"><span></span> صلاله الخضراء للأسمدة</p>
-    <h1 id="catalog-heading">كتالوج الشركة<br /><em>قيد التجهيز.</em></h1>
-    <p>سيتم عرض المنتجات المعتمدة هنا بعد إضافتها من لوحة إدارة صلاله الخضراء.</p>
-    <div class="breadcrumb"><a routerLink="/">الرئيسية</a><i class="pi pi-angle-left" aria-hidden="true"></i><span>الكتالوج</span></div>
+<main class="products-page" dir="rtl">
+  <section class="products-hero" aria-labelledby="products-heading">
+    <div class="products-hero__copy">
+      <p class="eyebrow"><span></span> صلاله الخضراء للأسمدة</p>
+      <h1 id="products-heading">منتجاتنا<br /><em>من قلب الأرض.</em></h1>
+      <p>نتيح لك التعرف على المنتجات المعتمدة ومعلوماتها الأساسية، لتختار ما يناسب احتياجك وتتواصل مع فريقنا لأي استفسار.</p>
+      <div class="breadcrumb"><a routerLink="/">الرئيسية</a><i class="pi pi-angle-left" aria-hidden="true"></i><span>منتجاتنا</span></div>
+    </div>
+    <div class="products-hero__visual" aria-hidden="true">
+      <span class="products-hero__orbit products-hero__orbit--one"></span>
+      <span class="products-hero__orbit products-hero__orbit--two"></span>
+      <div class="products-hero__package"><i class="pi pi-box"></i><span><i class="pi pi-leaf"></i></span></div>
+      <div class="products-hero__caption"><i class="pi pi-sparkles"></i><span><small>صلاله الخضراء</small><strong>حلول لموسمك القادم</strong></span></div>
+      <span class="products-hero__stamp">منتجات موثوقة<br />ومعلومات واضحة</span>
+    </div>
   </section>
 
-  <section class="catalog-empty" aria-labelledby="catalog-empty-title">
-    <div class="catalog-empty__art" aria-hidden="true"><span><i class="pi pi-box"></i></span><i class="pi pi-leaf catalog-empty__leaf"></i></div>
-    <p class="eyebrow eyebrow--light"><span></span> تحديث قريبًا</p>
-    <h2 id="catalog-empty-title">نجهّز مساحة جديدة لكتالوجنا.</h2>
-    <p>تابعنا هنا؛ هتظهر صور المنتجات وبياناتها بعد إضافتها واعتمادها من إدارة المصنع.</p>
-    <a routerLink="/contact">تعرّف على الشركة <i class="pi pi-arrow-left" aria-hidden="true"></i></a>
+  @if (products.length > 0) {
+    <section class="products-results" aria-label="منتجات صلاله الخضراء">
+      <div class="products-results__heading">
+        <div><p class="eyebrow"><span></span> اكتشف منتجاتنا</p><h2>اختار المنتج المناسب</h2></div>
+        <span class="products-results__count">{{ filteredProducts().length }} منتج</span>
+      </div>
+
+      @if (categories.length > 0) {
+        <div class="products-filters" aria-label="تصفية حسب القسم">
+          <button type="button" [class.is-selected]="selectedCategory() === 'all'" [attr.aria-pressed]="selectedCategory() === 'all'" (click)="selectedCategory.set('all')">كل المنتجات</button>
+          @for (category of categories; track category.slug) {
+            <button type="button" [class.is-selected]="selectedCategory() === category.slug" [attr.aria-pressed]="selectedCategory() === category.slug" (click)="selectedCategory.set(category.slug)">{{ category.title }}</button>
+          }
+        </div>
+      }
+
+      @if (filteredProducts().length > 0) {
+        <div class="products-grid">
+          @for (product of filteredProducts(); track product.id) {
+            <article class="product-card">
+              <div class="product-card__visual">
+                @if (product.imageUrl) {
+                  <img [src]="product.imageUrl" [alt]="product.name" loading="lazy" />
+                } @else {
+                  <i class="pi pi-box" aria-hidden="true"></i>
+                }
+                @if (product.featured) { <span class="product-card__featured"><i class="pi pi-star-fill"></i> مميز</span> }
+              </div>
+              <div class="product-card__body">
+                <small>{{ categoryTitle(product.categorySlug) }}</small>
+                <h3>{{ product.name }}</h3>
+                @if (product.productLine) { <span class="product-card__line">{{ product.productLine }}</span> }
+                <p>{{ product.summary }}</p>
+                @if (product.formula) { <span class="product-card__formula">{{ product.formula }}</span> }
+                <a [href]="inquiryLink(product)" target="_blank" rel="noopener noreferrer">استفسر عن المنتج <i class="pi pi-arrow-left" aria-hidden="true"></i></a>
+              </div>
+            </article>
+          }
+        </div>
+      } @else {
+        <div class="products-filter-empty"><i class="pi pi-filter-slash" aria-hidden="true"></i><p>لا توجد منتجات في هذا القسم حاليًا.</p></div>
+      }
+    </section>
+  } @else {
+    <section class="products-empty" aria-labelledby="products-empty-heading">
+      <div class="products-empty__visual" aria-hidden="true">
+        <span class="products-empty__ring products-empty__ring--outer"></span>
+        <span class="products-empty__ring products-empty__ring--inner"></span>
+        <div class="products-empty__box"><i class="pi pi-box"></i><span><i class="pi pi-leaf"></i></span></div>
+        <i class="pi pi-sparkles products-empty__sparkle products-empty__sparkle--one"></i>
+        <i class="pi pi-sparkles products-empty__sparkle products-empty__sparkle--two"></i>
+      </div>
+      <div class="products-empty__content">
+        <p class="eyebrow"><span></span> نجهّز لك تجربة أفضل</p>
+        <h2 id="products-empty-heading">منتجاتنا المعتمدة<br /><em>ستكون هنا قريبًا.</em></h2>
+        <p>نعمل على تجهيز صور المنتجات ومعلوماتها الأساسية لعرضها بوضوح. وللاستفسار عن المنتجات المتاحة حاليًا، تواصل مباشرة مع فريقنا.</p>
+        <div class="products-empty__actions">
+          <a class="products-empty__primary" [href]="inquiryLink()" target="_blank" rel="noopener noreferrer"><i class="pi pi-whatsapp" aria-hidden="true"></i> استفسر عن المنتجات</a>
+          <a class="products-empty__secondary" routerLink="/about">تعرّف على الشركة <i class="pi pi-arrow-left" aria-hidden="true"></i></a>
+        </div>
+        <span class="products-empty__note"><i class="pi pi-check-circle" aria-hidden="true"></i> لا نعرض معلومات غير معتمدة</span>
+      </div>
+    </section>
+  }
+
+  <section class="products-contact-strip" aria-label="التواصل للاستفسار عن المنتجات">
+    <span><i class="pi pi-comments" aria-hidden="true"></i></span>
+    <div><strong>تحتاج مساعدة في استفسارك؟</strong><small>فريق صلاله الخضراء جاهز للرد على أسئلتك.</small></div>
+    <a [href]="companyLinks.phoneHref"><i class="pi pi-phone" aria-hidden="true"></i><bdi dir="ltr">{{ companyLinks.phone }}</bdi></a>
   </section>
 </main>
