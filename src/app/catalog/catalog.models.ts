@@ -1,4 +1,4 @@
-export type CategorySlug = 'organic' | 'liquid' | 'suspended';
+export type CategorySlug = string;
 
 export interface ProductCategory {
   slug: CategorySlug;
@@ -12,6 +12,8 @@ export interface Product {
   name: string;
   categorySlug: CategorySlug;
   summary: string;
+  formula?: string;
+  productLine?: string;
   imageUrl?: string;
   featured?: boolean;
 }

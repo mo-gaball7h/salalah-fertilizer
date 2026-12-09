@@ -9,11 +9,6 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/home/home-page').then((page) => page.HomePage),
   },
   {
-    path: 'products/:id',
-    title: `تفاصيل المنتج | ${brand}`,
-    loadComponent: () => import('./pages/products/product-detail-page').then((page) => page.ProductDetailPage),
-  },
-  {
     path: 'products',
     title: `منتجاتنا | ${brand}`,
     loadComponent: () => import('./pages/products/products-page').then((page) => page.ProductsPage),

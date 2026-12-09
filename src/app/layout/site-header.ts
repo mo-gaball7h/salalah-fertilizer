@@ -1,5 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { companyLinks } from '../shared/company-links';
 
 @Component({
   selector: 'app-site-header',
@@ -8,6 +9,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   styleUrl: './site-header.scss',
 })
 export class SiteHeader {
+  protected readonly companyLinks = companyLinks;
   protected readonly menuOpen = signal(false);
 
   protected toggleMenu(): void {
