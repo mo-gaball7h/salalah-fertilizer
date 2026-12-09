@@ -1,83 +1,70 @@
 <main class="home-page" dir="rtl">
   <section class="hero" aria-labelledby="hero-title">
-    <div class="hero__texture" aria-hidden="true"></div>
     <div class="hero__content">
-      <p class="eyebrow"><span></span> شركة ومصنع صلاله الخضراء للأسمدة</p>
-      <h1 id="hero-title">كل موسم يبدأ<br /><em>من أرض قوية.</em></h1>
-      <p class="hero__description">
-        منتجات أسمدة متنوعة، وخيارات تساعدك تختار ما يناسب احتياج أرضك ومحصولك.
-      </p>
+      <p class="eyebrow"><span></span> صلاله الخضراء للأسمدة · وادي النطرون</p>
+      <h1 id="hero-title">رواية زراعية<br /><em>بتكنولوجيا الأسمدة.</em></h1>
+      <p class="hero__description">من قلب مصر، صلاله الخضراء للأسمدة تجمع خبرة المصنع واحتياجات القطاع الزراعي في حكاية واحدة.</p>
       <div class="hero__actions">
-        <p-button label="اكتشف منتجاتنا" icon="pi pi-arrow-left" iconPos="left" (onClick)="openProducts()" />
-        <a class="text-link" routerLink="/about">تعرّف اكثر على صلاله الخضراء <i class="pi pi-arrow-down-left" aria-hidden="true"></i></a>
+        <a class="hero__primary" routerLink="/about">اكتشف الشركة <i class="pi pi-arrow-left" aria-hidden="true"></i></a>
+        <a class="hero__secondary" routerLink="/contact">تواصل معنا <i class="pi pi-arrow-up-left" aria-hidden="true"></i></a>
       </div>
-      <div class="hero__note"><i class="pi pi-map-marker" aria-hidden="true"></i><span>وادي النطرون، مصر</span></div>
+      <div class="hero__location"><i class="pi pi-map-marker" aria-hidden="true"></i><span>المنطقة الصناعية الثانية، وادي النطرون</span></div>
     </div>
-
-    <div class="hero-art">
-      <img class="hero-art__image" src="images/home-brand-banner.jpeg" alt="شعار صلاله الخضراء فوق صورة حقل زراعي" />
-      <div class="hero-art__caption">
-        <span><i class="pi pi-sparkles" aria-hidden="true"></i></span>
-        <p>هنا تبدأ حكاية موسم جديد</p>
+    <div class="hero__visual">
+      <img src="images/home-brand-banner.jpeg" alt="شعار صلاله الخضراء وسط مشهد زراعي" />
+      <div class="hero__floating-card">
+        <span class="hero__floating-icon"><i class="pi pi-leaf" aria-hidden="true"></i></span>
+        <div><small>حكاية تبدأ من المصنع</small><strong>Salalah Fertilizer</strong></div>
+        <i class="pi pi-arrow-up-left" aria-hidden="true"></i>
       </div>
+      <span class="hero__image-caption">من أرض مصر.. لكل موسم حكاية</span>
     </div>
+    <span class="hero__decor hero__decor--one" aria-hidden="true"></span>
+    <span class="hero__decor hero__decor--two" aria-hidden="true"></span>
   </section>
 
-  <section class="company-strip" aria-label="تعرف على صلاله الخضراء">
-    <div class="company-strip__location"><i class="pi pi-map-marker" aria-hidden="true"></i><span>وادي النطرون، مصر</span></div>
-    <div class="company-strip__identity"><span>شركة ومصنع</span><strong>صلاله الخضراء</strong></div>
-    <div class="company-strip__actions">
-      <a routerLink="/about">عن الشركة <i class="pi pi-arrow-up-left" aria-hidden="true"></i></a>
-      <a class="company-strip__contact" routerLink="/contact"><i class="pi pi-comments" aria-hidden="true"></i> تواصل معنا</a>
-    </div>
+  <section class="quick-facts" aria-label="معلومات عن صلاله الخضراء">
+    <article><span><i class="pi pi-building" aria-hidden="true"></i></span><div><strong>مصنع الشركة</strong><small>المنطقة الصناعية الثانية · وادي النطرون</small></div></article>
+    <article><span><i class="pi pi-map-marker" aria-hidden="true"></i></span><div><strong>المقر الإداري</strong><small>شبين الكوم · محافظة المنوفية</small></div></article>
+    <a class="quick-facts__story" routerLink="/about" fragment="timeline-title" aria-label="اكتشف رحلة صلاله الخضراء منذ 2010">
+      <span><i class="pi pi-history" aria-hidden="true"></i></span>
+      <div><strong>رحلة بدأت 2010</strong><small>خبرة ممتدة في تكنولوجيا الأسمدة</small></div>
+      <i class="pi pi-arrow-up-left quick-facts__story-arrow" aria-hidden="true"></i>
+    </a>
   </section>
 
-  <section class="section categories-section" id="categories" aria-labelledby="categories-title">
-    <div class="section-heading">
+  <section class="home-presence" aria-labelledby="presence-title">
+    <div class="home-section-heading">
       <div>
-        <p class="eyebrow eyebrow--light"><span></span> منتجات صلاله الخضراء</p>
-        <h2 id="categories-title">اختيارات متنوعة<br /><em>لاحتياجات مختلفة</em></h2>
+        <p class="eyebrow eyebrow--light"><span></span> صلاله الخضراء</p>
+        <h2 id="presence-title">شركة ومصنع<br /><em>على أرض الواقع.</em></h2>
       </div>
-      <div class="section-heading__side">
-        <p>تعرّف على فئات منتجاتنا، وتواصل معنا لمعرفة تفاصيل كل منتج وطريقة استخدامه.</p>
-        <a class="inline-link" routerLink="/products">كل المنتجات <i class="pi pi-arrow-left" aria-hidden="true"></i></a>
+      <div class="home-section-heading__aside">
+        <p>تعرّف على مواقع الشركة، واكتشف حكايتنا الزراعية، وتواصل معنا لأي استفسار.</p>
+        <a routerLink="/about">عن الشركة <i class="pi pi-arrow-left" aria-hidden="true"></i></a>
       </div>
     </div>
-
-    <div class="category-grid">
-      @for (category of categories; track category.slug) {
-        <a [class]="'category-card category-card--' + category.slug" routerLink="/products" [queryParams]="{ category: category.slug }">
-          <span class="category-card__number">0{{ $index + 1 }}</span>
-          <span class="category-card__icon"><i [class]="category.icon" aria-hidden="true"></i></span>
-          <span class="category-card__title">{{ category.title }}</span>
-          <span class="category-card__description">{{ category.shortDescription }}</span>
-          <span class="category-card__link">استكشف الفئة <i class="pi pi-arrow-left" aria-hidden="true"></i></span>
-        </a>
-      }
+    <div class="presence-cards">
+      <article><span>01</span><i class="pi pi-building" aria-hidden="true"></i><small>موقع المصنع</small><h3>وادي النطرون</h3><p>المنطقة الصناعية الثانية، محافظة البحيرة.</p></article>
+      <article><span>02</span><i class="pi pi-map-marker" aria-hidden="true"></i><small>مقر الإدارة</small><h3>شبين الكوم</h3><p>محافظة المنوفية، جمهورية مصر العربية.</p></article>
+      <article><span>03</span><i class="pi pi-phone" aria-hidden="true"></i><small>للاستفسارات</small><h3 dir="ltr">{{ companyLinks.phone }}</h3><p>رقم التواصل مع فريق صلاله الخضراء.</p></article>
     </div>
   </section>
 
-  <section class="about-teaser" aria-labelledby="about-teaser-title">
-    <div class="about-art">
-      <img src="images/ml.png" alt="جرار زراعي يعمل وسط الحقول الخضراء" />
-      <span>من الأرض تبدأ الحكاية</span>
-    </div>
-    <div class="about-teaser__content">
-      <p class="eyebrow eyebrow--light"><span></span> عن الشركة</p>
-      <h2 id="about-teaser-title">صلاله الخضراء<br /><em>قريبة من أرضك.</em></h2>
-      <p>شركة ومصنع صلاله الخضراء يعملان في مجال إنتاج الأسمدة، مع فئات متنوعة ومعلومات تساعدك في التعرف على المنتجات.</p>
-      <a class="inline-link" routerLink="/about">اعرف المزيد عن الشركة <i class="pi pi-arrow-left" aria-hidden="true"></i></a>
+  <section class="home-story" aria-labelledby="home-story-title">
+    <div class="home-story__visual"><img src="images/ml.png" alt="مشهد زراعي من مواد صلاله الخضراء" /><span><i class="pi pi-map-marker" aria-hidden="true"></i> وادي النطرون · مصر</span></div>
+    <div class="home-story__copy">
+      <p class="eyebrow eyebrow--light"><span></span> حكايتنا</p>
+      <h2 id="home-story-title">من أرض مصر،<br /><em>نكتب رواية زراعية.</em></h2>
+      <p>صلاله الخضراء شركة ومصنع للأسمدة. تابعونا للتعرّف على الشركة وأحدث أخبارها، وستظهر منتجاتنا هنا بعد تجهيز بياناتها واعتمادها.</p>
+      <div class="home-story__locations"><div><small>المصنع</small><strong>المنطقة الصناعية الثانية، وادي النطرون</strong></div><div><small>الإدارة</small><strong>شبين الكوم، محافظة المنوفية</strong></div></div>
+      <a class="home-story__link" routerLink="/about">اعرف أكتر عن الشركة <i class="pi pi-arrow-left" aria-hidden="true"></i></a>
     </div>
   </section>
 
   <section class="home-contact" aria-labelledby="home-contact-title">
-    <div>
-      <p class="eyebrow"><span></span> يسعدنا تواصلك</p>
-      <h2 id="home-contact-title">نساعدك توصل<br /><em>للمعلومة المناسبة.</em></h2>
-    </div>
-    <div class="home-contact__action">
-      <p>للاستفسار عن فئات المنتجات أو بيانات المصنع، تواصل مع فريق صلاله الخضراء.</p>
-      <p-button label="تواصل معنا" icon="pi pi-arrow-left" iconPos="left" (onClick)="openContact()" />
-    </div>
+    <div class="home-contact__mark"><i class="pi pi-comments" aria-hidden="true"></i></div>
+    <div><p class="eyebrow"><span></span> فريقنا جاهز للرد</p><h2 id="home-contact-title">يسعدنا تواصلك.</h2><p>تواصل مع فريق صلاله الخضراء عبر صفحتنا الرسمية.</p></div>
+    <a routerLink="/contact">تواصل معنا <i class="pi pi-arrow-left" aria-hidden="true"></i></a>
   </section>
 </main>

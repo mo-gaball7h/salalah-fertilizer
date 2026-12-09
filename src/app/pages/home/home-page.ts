@@ -1,22 +1,12 @@
-import { Component, inject } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
-import { ButtonModule } from 'primeng/button';
-import { CatalogService } from '../../catalog/catalog.service';
+import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { companyLinks } from '../../shared/company-links';
 
 @Component({
   selector: 'app-home-page',
-  imports: [RouterLink, ButtonModule],
+  imports: [RouterLink],
   templateUrl: './home-page.html',
 })
 export class HomePage {
-  private readonly router = inject(Router);
-  protected readonly categories = inject(CatalogService).categories;
-
-  protected openProducts(): void {
-    void this.router.navigateByUrl('/products');
-  }
-
-  protected openContact(): void {
-    void this.router.navigateByUrl('/contact');
-  }
+  protected readonly companyLinks = companyLinks;
 }
