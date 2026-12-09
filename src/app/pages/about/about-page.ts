@@ -5,6 +5,5 @@ import { RouterLink } from '@angular/router';
   selector: 'app-about-page',
   imports: [RouterLink],
   templateUrl: './about-page.html',
-  styleUrl: './about-page.scss',
 })
 export class AboutPage {}
