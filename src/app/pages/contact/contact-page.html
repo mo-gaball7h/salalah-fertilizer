@@ -1,42 +1,47 @@
 <main class="contact-page" dir="rtl">
   <section class="page-hero" aria-labelledby="contact-heading">
-    <p class="eyebrow"><span></span> نحن هنا لمساعدتك</p>
-    <h1 id="contact-heading">تواصل<br /><em>مع صلاله الخضراء.</em></h1>
-    <p>للاستفسار عن المنتجات أو الوصول إلى المصنع، تواصل معنا بالطريقة المناسبة لك.</p>
+    <p class="eyebrow"><span></span> فريق صلاله الخضراء قريب منك</p>
+    <h1 id="contact-heading">خلّينا نبدأ<br /><em>حوار زراعي.</em></h1>
+    <p>للتواصل مع الشركة أو للاستفسار عن المصنع ومواقعنا، اتصل بنا أو ابعتلنا على واتساب وفيسبوك وإنستجرام.</p>
     <div class="breadcrumb"><a routerLink="/">الرئيسية</a><i class="pi pi-angle-left" aria-hidden="true"></i><span>تواصل معنا</span></div>
   </section>
 
-  <section class="contact-content" aria-labelledby="contact-options-title">
-    <div class="contact-intro">
-      <p class="eyebrow eyebrow--light"><span></span> بيانات التواصل</p>
-      <h2 id="contact-options-title">اختار طريقة<br /><em>التواصل المناسبة.</em></h2>
-      <p>يسعدنا الرد على أسئلتك عن فئات المنتجات ومعلومات المصنع.</p>
-      <a class="whatsapp-link" href="https://wa.me/201002912921" target="_blank" rel="noopener noreferrer">
-        <i class="pi pi-whatsapp" aria-hidden="true"></i> ابدأ محادثة واتساب
+  <section class="contact-layout" aria-label="التواصل مع صلاله الخضراء ومواقعنا">
+    <div class="contact-panel">
+      <p class="eyebrow"><span></span> يسعدنا تواصلك</p>
+      <h2>اتكلم مع<br /><em>فريق المصنع.</em></h2>
+      <p class="contact-panel__intro">اختار وسيلة التواصل المناسبة، وفريق صلاله الخضراء هيرد على استفسارك.</p>
+
+      <a class="facebook-contact" [href]="companyLinks.phoneHref">
+        <span class="contact-channel-icon contact-channel-icon--phone"><i class="pi pi-phone" aria-hidden="true"></i></span>
+        <span><small>اتصل بنا مباشرة</small><strong dir="ltr">{{ companyLinks.phone }}</strong></span>
+        <i class="pi pi-arrow-up-left" aria-hidden="true"></i>
       </a>
+      <div class="contact-socials" aria-label="تابعنا على شبكات التواصل">
+        <a [href]="companyLinks.whatsapp" target="_blank" rel="noopener noreferrer"><i class="pi pi-whatsapp" aria-hidden="true"></i> واتساب</a>
+        <a [href]="companyLinks.facebook" target="_blank" rel="noopener noreferrer"><i class="pi pi-facebook" aria-hidden="true"></i> فيسبوك</a>
+        <a [href]="companyLinks.instagram" target="_blank" rel="noopener noreferrer"><i class="pi pi-instagram" aria-hidden="true"></i> إنستجرام</a>
+      </div>
+
+      <div class="contact-locations">
+        <div><i class="pi pi-building" aria-hidden="true"></i><p><small>المصنع</small><strong>المنطقة الصناعية الثانية، وادي النطرون</strong></p></div>
+        <div><i class="pi pi-map-marker" aria-hidden="true"></i><p><small>الإدارة</small><strong>شبين الكوم، محافظة المنوفية</strong></p></div>
+      </div>
     </div>
 
-    <div class="contact-options">
-      <a href="tel:+201002912921" class="contact-card">
-        <span class="contact-card__icon"><i class="pi pi-phone" aria-hidden="true"></i></span>
-        <span class="contact-card__copy"><small>اتصل بنا</small><strong dir="ltr">01002912921</strong></span>
-        <i class="pi pi-arrow-up-left contact-card__arrow" aria-hidden="true"></i>
-      </a>
-      <a href="mailto:info@salalahfert.com" class="contact-card">
-        <span class="contact-card__icon"><i class="pi pi-envelope" aria-hidden="true"></i></span>
-        <span class="contact-card__copy"><small>البريد الإلكتروني</small><strong dir="ltr">info&#64;salalahfert.com</strong></span>
-        <i class="pi pi-arrow-up-left contact-card__arrow" aria-hidden="true"></i>
-      </a>
-      <div class="contact-card contact-card--static">
-        <span class="contact-card__icon"><i class="pi pi-map-marker" aria-hidden="true"></i></span>
-        <span class="contact-card__copy"><small>موقع المصنع</small><strong>وادي النطرون، مصر</strong></span>
-      </div>
+    <div class="contact-visit">
+      <span class="contact-visit__icon"><i class="pi pi-map" aria-hidden="true"></i></span>
+      <p class="eyebrow eyebrow--light"><span></span> مواقعنا</p>
+      <h2>قريبين منك<br /><em>في وادي النطرون وشبين الكوم.</em></h2>
+      <p>تواصل معانا قبل الزيارة عشان نأكد لك تفاصيل الوصول وموعد الزيارة المناسب.</p>
+      <a [href]="companyLinks.whatsapp" target="_blank" rel="noopener noreferrer">راسلنا على واتساب <i class="pi pi-whatsapp" aria-hidden="true"></i></a>
+      <div class="contact-visit__watermark"><i class="pi pi-leaf" aria-hidden="true"></i> Salalah Fertilizer</div>
     </div>
   </section>
 
   <section class="contact-bottom">
-    <div class="contact-bottom__icon"><i class="pi pi-map" aria-hidden="true"></i></div>
-    <div><h2>زيارة المصنع</h2><p>يقع المصنع في وادي النطرون. تواصل معنا قبل الزيارة لمعرفة تفاصيل الوصول.</p></div>
-    <a href="tel:+201002912921">اتصل بنا <i class="pi pi-arrow-left" aria-hidden="true"></i></a>
+    <div class="contact-bottom__icon"><i class="pi pi-info-circle" aria-hidden="true"></i></div>
+    <div><h2>يسعدنا تواصلك</h2><p>اتصل بنا على <bdi dir="ltr">{{ companyLinks.phone }}</bdi> أو ابعتلنا على واتساب.</p></div>
+    <a [href]="companyLinks.phoneHref">اتصل الآن <i class="pi pi-phone" aria-hidden="true"></i></a>
   </section>
 </main>
