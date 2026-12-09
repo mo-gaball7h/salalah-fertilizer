@@ -1,0 +1,64 @@
+@if (isOpen()) {
+  <section class="chat-panel" dir="rtl" aria-label="محادثة مساعد صلاله الخضراء">
+    <header class="chat-header">
+      <div class="chat-header__brand">
+        <span class="chat-avatar"><i class="pi pi-sparkles" aria-hidden="true"></i></span>
+        <div><strong>مساعد صلاله</strong><small>ردود سريعة على استفساراتك</small></div>
+      </div>
+      <button class="chat-icon-button" type="button" (click)="toggleChat()" aria-label="إغلاق المحادثة">
+        <i class="pi pi-times" aria-hidden="true"></i>
+      </button>
+    </header>
+
+    <div class="chat-status"><span></span> ردود فورية عن الشركة والمصنع والمنتجات</div>
+
+    <div class="chat-messages" #messageList aria-live="polite" aria-relevant="additions text">
+      @for (message of messages(); track message.id) {
+        <article class="chat-message" [class.chat-message--user]="message.role === 'user'">
+          @if (message.role === 'assistant') {
+            <span class="chat-message__avatar"><i class="pi pi-leaf" aria-hidden="true"></i></span>
+          }
+          <p>{{ message.text }}</p>
+        </article>
+      }
+      @if (isBusy()) {
+        <div class="chat-message chat-message--typing" aria-label="المساعد يكتب">
+          <span class="chat-message__avatar"><i class="pi pi-leaf" aria-hidden="true"></i></span>
+          <span class="typing-dots"><i></i><i></i><i></i></span>
+        </div>
+      }
+      @if (!isBusy() && messages().at(-1)?.role === 'assistant' && !showLeadForm()) {
+        <div class="chat-suggestions" aria-label="أسئلة مقترحة">
+          @for (suggestion of suggestions(); track suggestion.label) {
+            <button type="button" (click)="sendMessage(suggestion.query)">{{ suggestion.label }} <i class="pi pi-arrow-up-left" aria-hidden="true"></i></button>
+          }
+        </div>
+      }
+    </div>
+
+    @if (showLeadForm()) {
+      <form class="chat-lead-form" (submit)="onLeadSubmit($event)">
+        <div class="chat-lead-form__heading"><strong>خلّي فريقنا يتواصل معاك</strong><button type="button" (click)="showLeadForm.set(false)" aria-label="إغلاق النموذج"><i class="pi pi-times"></i></button></div>
+        <label>الاسم<input required maxlength="80" autocomplete="name" [value]="visitorName()" (input)="onNameInput($event)" placeholder="اكتب اسمك" /></label>
+        <label>رقم الهاتف<input required type="tel" maxlength="20" autocomplete="tel" [value]="visitorPhone()" (input)="onPhoneInput($event)" placeholder="01xxxxxxxxx" /></label>
+        <p>هنجهز رسالة على واتساب فيها بياناتك وآخر استفسار ليك. راجعها واضغط إرسال.</p>
+        <button class="chat-lead-submit" type="submit"><i class="pi pi-whatsapp" aria-hidden="true"></i> استكمال عبر واتساب</button>
+      </form>
+    }
+
+    <footer class="chat-compose">
+      <button class="chat-handoff" type="button" (click)="showLeadForm.update((open) => !open)">
+        <i class="pi pi-headphones" aria-hidden="true"></i><span>اطلب تواصل الفريق</span>
+      </button>
+      <form class="chat-compose__form" (submit)="$event.preventDefault(); sendMessage()">
+        <textarea rows="1" maxlength="1200" aria-label="اكتب رسالتك" placeholder="اكتب سؤالك هنا..." [value]="draft()" (input)="onDraftInput($event)" (keydown.enter)="onEnter($event)" [disabled]="isBusy()"></textarea>
+        <button type="submit" [disabled]="isBusy() || !draft().trim()" aria-label="إرسال الرسالة"><i class="pi pi-arrow-up" aria-hidden="true"></i></button>
+      </form>
+      <small>المعلومات السريعة للأسئلة الشائعة · للاستفسار التفصيلي تواصل مع فريقنا</small>
+    </footer>
+  </section>
+}
+
+<button class="chat-launcher" type="button" (click)="toggleChat()" [attr.aria-expanded]="isOpen()" aria-label="افتح محادثة مساعد صلاله الخضراء">
+  @if (isOpen()) { <i class="pi pi-times" aria-hidden="true"></i> } @else { <i class="pi pi-comments" aria-hidden="true"></i><span>اسأل مساعد صلاله</span> }
+</button>

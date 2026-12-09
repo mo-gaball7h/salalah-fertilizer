@@ -1,18 +1,37 @@
 <footer class="site-footer" dir="rtl">
   <div class="footer-main">
-    <div class="brand">
-      <img class="brand__logo" src="images/salalah-logo-footer.png" alt="Salalah Fertilizer | صلاله الخضراء" />
-    </div>
-    <p>شركة ومصنع صلاله الخضراء للأسمدة</p>
-    <nav aria-label="روابط مساعدة">
-      <a routerLink="/about">عن الشركة</a>
-      <a routerLink="/products">منتجاتنا</a>
-      <a routerLink="/contact">تواصل معنا</a>
-      <a routerLink="/privacy">الخصوصية</a>
-    </nav>
+    <section class="footer-intro" aria-label="عن صلاله الخضراء">
+      <img class="brand__logo" src="images/salalah-logo-footer.png" alt="صلاله الخضراء للأسمدة" />
+      <p class="footer-intro__tagline">نؤمن أن الزراعة الجيدة تبدأ بعناية حقيقية بالأرض.<br />ومن وادي النطرون، نعمل لنموٍ أفضل.</p>
+      <span class="footer-location"><i class="pi pi-map-marker" aria-hidden="true"></i> مصنعنا في وادي النطرون · مصر</span>
+    </section>
+
+    <section class="footer-group">
+      <h2>تصفح الموقع</h2>
+      <nav aria-label="روابط الموقع">
+        <a routerLink="/about">عن الشركة</a>
+        <a routerLink="/products">المنتجات</a>
+        <a routerLink="/contact">تواصل معنا</a>
+        <a routerLink="/privacy">الخصوصية</a>
+      </nav>
+    </section>
+
+    <section class="footer-group footer-group--contact">
+      <h2>يسعدنا تواصلك</h2>
+      <a [href]="companyLinks.phoneHref"><i class="pi pi-phone" aria-hidden="true"></i><bdi dir="ltr">{{ companyLinks.phone }}</bdi></a>
+      <a [href]="companyLinks.whatsapp" target="_blank" rel="noopener noreferrer"><i class="pi pi-whatsapp" aria-hidden="true"></i> واتساب</a>
+      <div class="footer-socials" aria-label="تابعنا على شبكات التواصل">
+        <a [href]="companyLinks.facebook" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك"><i class="pi pi-facebook" aria-hidden="true"></i></a>
+        <a [href]="companyLinks.instagram" target="_blank" rel="noopener noreferrer" aria-label="إنستجرام"><i class="pi pi-instagram" aria-hidden="true"></i></a>
+      </div>
+    </section>
   </div>
+
   <div class="footer-bottom">
     <small>© {{ currentYear }} Salalah Fertilizer | صلاله الخضراء</small>
-    <a href="#top">العودة للأعلى <i class="pi pi-arrow-up" aria-hidden="true"></i></a>
   </div>
 </footer>
+
+<a class="whatsapp-float" [href]="companyLinks.whatsapp" target="_blank" rel="noopener noreferrer" aria-label="تواصل مع صلاله الخضراء عبر واتساب" data-tooltip="راسلنا على واتساب">
+  <i class="pi pi-whatsapp" aria-hidden="true"></i>
+</a>

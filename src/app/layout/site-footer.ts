@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { companyLinks } from '../shared/company-links';
 
 @Component({
   selector: 'app-site-footer',
@@ -8,5 +9,6 @@ import { RouterLink } from '@angular/router';
   styleUrl: './site-footer.scss',
 })
 export class SiteFooter {
+  protected readonly companyLinks = companyLinks;
   protected readonly currentYear = new Date().getFullYear();
 }

@@ -21,8 +21,12 @@
     <a routerLink="/contact" routerLinkActive="is-active" (click)="closeMenu()">تواصل معنا</a>
   </nav>
 
-  <a class="header-cta" routerLink="/contact">
-    <span>خلّينا نتواصل</span>
-    <i class="pi pi-arrow-up-left" aria-hidden="true"></i>
-  </a>
+  <div class="header-actions" aria-label="قنوات التواصل">
+    <a class="header-social header-social--facebook" [href]="companyLinks.facebook" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك صلاله الخضراء"><i class="pi pi-facebook" aria-hidden="true"></i></a>
+    <a class="header-social header-social--instagram" [href]="companyLinks.instagram" target="_blank" rel="noopener noreferrer" aria-label="إنستجرام صلاله الخضراء"><i class="pi pi-instagram" aria-hidden="true"></i></a>
+    <a class="header-cta" [href]="companyLinks.phoneHref">
+      <span dir="ltr">{{ companyLinks.phone }}</span>
+      <i class="pi pi-phone" aria-hidden="true"></i>
+    </a>
+  </div>
 </header>
